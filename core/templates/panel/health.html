@@ -1,0 +1,5 @@
+{% extends "admin/base_site.html" %}
+{% block content %}<table><thead><tr><th>Tekshiruv</th><th>Holat</th><th>Ma’lumot</th></tr></thead><tbody>
+{% for c in checks %}<tr><td>{{ c.name }}</td><td>{% if c.ok %}✅{% else %}⚠️{% endif %}</td><td>{{ c.info }}</td></tr>{% endfor %}</tbody></table>
+{% if tail %}<h2>Oxirgi xatoliklar</h2><pre style="max-height:320px;overflow:auto;white-space:pre-wrap">{% for l in tail %}{{ l }}
+{% endfor %}</pre>{% endif %}{% endblock %}

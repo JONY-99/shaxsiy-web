@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}{% load core_tags %}
+{% block content %}
+<article class="sec prose"><div class="wrap narrow">
+  <h1>{% tr pg "title" %}</h1>
+  {% if pg.cover %}<img class="cover big" src="{{ pg.cover|media }}" alt="">{% endif %}
+  {% tr pg "content" as c %}{% if c %}<div class="body">{{ c|safe }}</div>{% endif %}
+  {% for b in blocks %}<section class="block block-{{ b.kind }}">
+    {% tr b "title" as bt %}{% if bt %}<h2>{{ bt }}</h2>{% endif %}
+    {% if b.kind == "image" and b.image %}<img class="cover big" src="{{ b.image|media }}" alt="{{ b.image.alt }}">{% endif %}
+    {% tr b "body" as bb %}{% if bb %}<div class="body">{{ bb|safe }}</div>{% endif %}
+    {% tr b "button_text" as btn %}{% if btn and b.button_url %}<p><a class="btn" href="{{ b.button_url }}">{{ btn }}</a></p>{% endif %}
+  </section>{% endfor %}
+</div></article>
+{% endblock %}

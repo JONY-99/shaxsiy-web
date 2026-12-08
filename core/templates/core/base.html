@@ -1,0 +1,55 @@
+{% load core_tags static %}<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ seo.title }}</title>
+<meta name="description" content="{{ seo.description }}">
+{% if seo.keywords %}<meta name="keywords" content="{{ seo.keywords }}">{% endif %}
+<meta name="robots" content="{{ seo.robots }}">
+<link rel="canonical" href="{{ seo.canonical }}">
+{% for l, u in seo.alternates %}<link rel="alternate" hreflang="{{ l }}" href="{{ u }}">
+{% endfor %}<meta property="og:title" content="{{ seo.title }}">
+<meta property="og:description" content="{{ seo.description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ seo.canonical }}">
+{% if seo.image %}<meta property="og:image" content="{{ seo.image }}">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%A8%E2%80%8D%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body data-lang="{{ lang }}" data-track="{% if track %}1{% else %}0{% endif %}" data-ok="{% ui 'f_ok' %}" data-err="{% ui 'f_err' %}">
+{% if preview %}<div class="preview-bar">{% ui 'preview_banner' %}</div>{% endif %}
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="{% if preview %}#{% else %}/{{ lang }}/{% endif %}"><span class="dot"></span>{{ ss.site_name }}</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <nav id="nav">
+      {% for m in menu %}
+        {% if m.children %}<div class="dd"><a href="{{ m.url }}">{{ m.title }} ▾</a><div class="dd-menu">{% for c in m.children %}<a href="{{ c.url }}">{{ c.title }}</a>{% endfor %}</div></div>
+        {% else %}<a href="{{ m.url }}">{{ m.title }}</a>{% endif %}
+      {% endfor %}
+    </nav>
+    <div class="tools">
+      {% for l, u in langs %}<a class="chip {% if l == lang %}on{% endif %}" href="{{ u }}">{{ l|upper }}</a>{% endfor %}
+      <button class="chip" id="theme" aria-label="Theme">◐</button>
+    </div>
+  </div>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="foot"><div class="wrap">
+  <div>© {% now "Y" %} {{ ss.full_name }}</div>
+  <div class="links">
+    {% if ss.github %}<a href="{{ ss.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+    {% if ss.telegram %}<a href="https://t.me/{{ ss.telegram|cut:'@' }}" target="_blank" rel="noopener">Telegram</a>{% endif %}
+    {% if ss.email %}<a href="mailto:{{ ss.email }}">{{ ss.email }}</a>{% endif %}
+  </div>
+</div></footer>
+<div class="consent" id="consent" hidden>
+  <span>{% ui 'consent_text' %}</span>
+  <button class="btn sm" id="c-yes">{% ui 'accept' %}</button><button class="btn sm ghost" id="c-no">{% ui 'decline' %}</button>
+</div>
+<script src="{% static 'js/site.js' %}" defer></script>
+</body>
+</html>

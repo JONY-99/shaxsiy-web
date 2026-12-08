@@ -1,0 +1,4 @@
+{% extends "admin/base_site.html" %}
+{% block content %}<form method="get"><input type="search" name="q" value="{{ q }}" placeholder="Loyiha, buyurtma, mijoz, sertifikat, maqola, sahifa..." style="width:min(520px,90%);padding:8px" autofocus> <button class="button">Qidirish</button></form>
+{% for label, rows in groups %}<h2>{{ label }}</h2><ul>{% for text, url in rows %}<li><a href="{{ url }}">{{ text }}</a></li>{% endfor %}</ul>
+{% empty %}{% if q %}<p>Hech narsa topilmadi.</p>{% endif %}{% endfor %}{% endblock %}

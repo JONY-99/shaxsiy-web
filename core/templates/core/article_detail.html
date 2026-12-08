@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}{% load core_tags %}
+{% block content %}
+<article class="sec prose"><div class="wrap narrow">
+  <a class="back" href="/{{ lang }}/blog/">{% ui 'back' %}</a>
+  <h1>{% tr a "title" %}</h1>
+  <p class="meta">{{ a.date|date:"d.m.Y" }}{% if a.category %} · {% tr a.category "name" %}{% endif %}</p>
+  {% if a.cover %}<img class="cover big" src="{{ a.cover|media }}" alt="">{% endif %}
+  <div class="body">{% tr a "body" as body %}{{ body|safe }}</div>
+  <div class="tags">{% for t in a.tags.all %}<a class="tag" href="/{{ lang }}/blog/?tag={{ t.slug }}">#{{ t.name }}</a>{% endfor %}</div>
+</div>
+{% if related %}<div class="wrap mt"><h3>{% ui 'latest_posts' %}</h3><div class="grid">{% for r in related %}
+  <a class="card" href="/{{ lang }}/blog/{{ r.slug }}/"><h3>{% tr r "title" %}</h3><p>{% tr r "excerpt" %}</p></a>{% endfor %}</div></div>{% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "core/base.html" %}{% load core_tags %}
+{% block content %}
+<section class="hero"><div class="wrap hero-grid">
+  <div class="reveal">
+    <span class="pill">👋 {{ ss.location|default:"Tashkent" }}</span>
+    <h1>{{ ss.full_name }}</h1>
+    {% tr ss "role" as role %}<p class="role">{{ role }}</p>
+    {% tr ss "hero" as hero %}<p class="lead">{{ hero }}</p>
+    <div class="cta"><a class="btn" href="#contact">{% ui 'cta_order' %}</a><a class="btn ghost" href="#projects">{% ui 'cta_projects' %}</a></div>
+    <div class="stats">
+      <div><b>{{ projects|length }}</b><span>{% ui 'stat_projects' %}</span></div>
+      <div><b>{{ certs|length }}</b><span>{% ui 'stat_certs' %}</span></div>
+      <div><b>{{ posts_count }}</b><span>{% ui 'stat_posts' %}</span></div>
+    </div>
+  </div>
+  <div class="hero-art reveal">
+    {% if ss.avatar %}<img src="{{ ss.avatar|media }}" alt="{{ ss.full_name }}">{% else %}<div class="avatar">{{ ss.full_name|initials }}</div>{% endif %}
+    <div class="code-card"><i></i><i></i><i></i><pre>class Developer:
+    name = "{{ ss.full_name|truncatechars:20 }}"
+    stack = ["Python", "Django", "PostgreSQL"]
+    def build(self, idea):
+        return idea.ship()</pre></div>
+  </div>
+</div></section>
+
+<section id="about" class="sec"><div class="wrap two">
+  <div class="reveal"><h2>{% ui 'nav_about' %}</h2>{% tr ss "about" as about %}<p class="lead">{{ about }}</p>
+    {% if ss.skills %}<h3>{% ui 'skills' %}</h3><div class="tags">{% for s in ss.skills|items %}<span class="tag">{{ s }}</span>{% endfor %}</div>{% endif %}
+  </div>
+  <div class="reveal"><h3>{% ui 'journey' %}</h3>
+    <ol class="timeline">{% for t in timeline %}
+      <li><span class="when">{{ t.period }}</span><b>{% tr t "title" %}</b><em>{{ t.place }}</em>{% tr t "text" as tx %}{% if tx %}<p>{{ tx }}</p>{% endif %}</li>
+    {% endfor %}</ol>
+  </div>
+</div></section>
+
+<section id="services" class="sec alt"><div class="wrap">
+  <h2 class="reveal">{% ui 'nav_services' %}</h2><p class="sub reveal">{% ui 'services_sub' %}</p>
+  <div class="grid">{% for s in services %}
+    <article class="card reveal"><div class="ico">{{ s.icon }}</div><h3>{% tr s "title" %}</h3><p>{% tr s "description" %}</p>
+      {% tr s "benefits" as b %}{% if b %}<ul class="check">{% for x in b|lines %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+      <div class="card-foot">{% if s.price_from %}<span class="price">{% ui 'from' %} {{ s.price_from }}</span>{% endif %}
+        <a class="btn sm" href="#contact" data-service="{{ s.id }}">{% ui 'order_this' %}</a></div></article>
+  {% empty %}<p>{% ui 'no_items' %}</p>{% endfor %}</div>
+</div></section>
+
+<section id="projects" class="sec"><div class="wrap">
+  <h2 class="reveal">{% ui 'nav_projects' %}</h2><p class="sub reveal">{% ui 'projects_sub' %}</p>
+  <div class="grid">{% for p in projects %}
+    <a class="card proj reveal" href="/{{ lang }}/projects/{{ p.slug }}/">
+      <div class="thumb">{% if p.cover %}<img src="{{ p.cover|media }}" alt="" loading="lazy">{% else %}<span>{{ p.title_uz|initials }}</span>{% endif %}</div>
+      <h3>{% tr p "title" %}{% if p.is_online %} <small class="live">● {% ui 'live' %}</small>{% endif %}</h3>
+      <p>{% tr p "summary" %}</p>
+      <div class="tags">{% for t in p.tech|items %}<span class="tag">{{ t }}</span>{% endfor %}</div></a>
+  {% empty %}<p>{% ui 'no_items' %}</p>{% endfor %}</div>
+</div></section>
+
+<section id="certs" class="sec alt"><div class="wrap">
+  <h2 class="reveal">{% ui 'nav_certs' %}</h2><p class="sub reveal">{% ui 'certs_sub' %}</p>
+  <div class="grid">{% for c in certs %}
+    <article class="card reveal"><div class="ico">🏅</div><h3>{% tr c "title" %}</h3>
+      <p class="meta">{{ c.issuer }}{% if c.date %} · {{ c.date|date:"d.m.Y" }}{% endif %}{% if c.score %} · <b>{{ c.score }}</b>{% endif %}</p>
+      <p>{% tr c "text" %}</p>{% if c.image %}<img class="cert-img" src="{{ c.image|media }}" alt="" loading="lazy">{% endif %}</article>
+  {% empty %}<p>{% ui 'no_items' %}</p>{% endfor %}</div>
+</div></section>
+
+{% if articles %}<section id="blog" class="sec"><div class="wrap">
+  <h2 class="reveal">{% ui 'latest_posts' %}</h2>
+  <div class="grid">{% for a in articles %}
+    <a class="card reveal" href="/{{ lang }}/blog/{{ a.slug }}/"><h3>{% tr a "title" %}</h3><p>{% tr a "excerpt" %}</p><span class="meta">{{ a.date|date:"d.m.Y" }}</span></a>
+  {% endfor %}</div>
+  <p><a class="btn ghost" href="/{{ lang }}/blog/">{% ui 'all_posts' %} →</a></p>
+</div></section>{% endif %}
+
+<section id="contact" class="sec alt"><div class="wrap two">
+  <div class="reveal"><h2>{% ui 'contact_title' %}</h2><p class="lead">{% ui 'contact_sub' %}</p>
+    <ul class="contacts">
+      {% if ss.email %}<li>✉️ <a href="mailto:{{ ss.email }}">{{ ss.email }}</a></li>{% endif %}
+      {% if ss.phone %}<li>📞 <a href="tel:{{ ss.phone|cut:' ' }}">{{ ss.phone }}</a></li>{% endif %}
+      {% if ss.telegram %}<li>💬 <a href="https://t.me/{{ ss.telegram|cut:'@' }}" target="_blank" rel="noopener">{{ ss.telegram }}</a></li>{% endif %}
+      {% if ss.github %}<li>🐙 <a href="{{ ss.github }}" target="_blank" rel="noopener">GitHub</a></li>{% endif %}
+    </ul></div>
+  <form id="order-form" class="form reveal">
+    <input name="name" required maxlength="150" placeholder="{% ui 'f_name' %}">
+    <input name="phone" maxlength="40" placeholder="{% ui 'f_phone' %}" inputmode="tel">
+    <div class="row2"><input name="telegram" maxlength="80" placeholder="{% ui 'f_tg' %}"><input name="email" type="email" placeholder="{% ui 'f_email' %}"></div>
+    <select name="service" id="f-service"><option value="">{% ui 'f_service' %}: {% ui 'f_other' %}</option>{% for s in services %}<option value="{{ s.id }}">{% tr s "title" %}</option>{% endfor %}</select>
+    <textarea name="message" rows="4" maxlength="3000" placeholder="{% ui 'f_msg' %}"></textarea>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit">{% ui 'f_send' %}</button><p class="note" id="form-note" role="status"></p>
+  </form>
+</div></section>
+{% endblock %}

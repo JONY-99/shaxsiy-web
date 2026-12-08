@@ -1,0 +1,14 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+{% if not has_data and not periods.0.views and not periods.2.views %}<p><b>Hali ma’lumot yo‘q.</b> Statistika faqat tashrif buyuruvchi rozilik bergandan keyin yig‘iladi (demo raqamlar ko‘rsatilmaydi).</p>{% endif %}
+<table><thead><tr><th>Davr</th><th>Tashriflar</th><th>Unikal tashrif buyuruvchilar</th><th>Buyurtmalar</th><th>Conversion</th></tr></thead><tbody>
+{% for p in periods %}<tr><td>{{ p.label }}</td><td>{{ p.views }}</td><td>{{ p.uniq }}</td><td>{{ p.orders }}</td><td>{% if p.conv is not None %}{{ p.conv }}%{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table>
+<p style="color:#888;font-size:12px">Unikal = kunlik anonim hash (IP/brauzer saqlanmaydi). Conversion = buyurtmalar / unikal tashrif.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+<div><h2>Eng ko‘p ko‘rilgan sahifalar</h2><table>{% for x in top_pages %}<tr><td>{{ x.path }}</td><td>{{ x.n }}</td></tr>{% empty %}<tr><td>—</td></tr>{% endfor %}</table></div>
+<div><h2>Eng ko‘p ko‘rilgan loyihalar</h2><table>{% for x in top_projects %}<tr><td>{{ x.path }}</td><td>{{ x.n }}</td></tr>{% empty %}<tr><td>—</td></tr>{% endfor %}</table></div>
+<div><h2>Blog maqolalari ko‘rilishi</h2><table>{% for a in articles %}<tr><td>{{ a.title_uz }}</td><td>{{ a.views }}</td></tr>{% empty %}<tr><td>—</td></tr>{% endfor %}</table></div>
+<div><h2>Tillar</h2><table>{% for x in langs %}<tr><td>{{ x.lang|upper }}</td><td>{{ x.n }}</td></tr>{% empty %}<tr><td>—</td></tr>{% endfor %}</table>
+<h2>Qurilmalar</h2><table>{% for x in devices %}<tr><td>{{ x.device }}</td><td>{{ x.n }}</td></tr>{% empty %}<tr><td>—</td></tr>{% endfor %}</table></div></div>
+<h2>Kunlik (oxirgi 30 kun)</h2>{% for x in daily %}<div style="display:flex;gap:8px;align-items:center;font-size:12px"><span style="width:80px">{{ x.d|date:"d.m.Y" }}</span><span style="background:var(--primary,#417690);height:10px;width:{{ x.w }}%;max-width:60%"></span>{{ x.n }}</div>{% empty %}<p>—</p>{% endfor %}
+{% endblock %}

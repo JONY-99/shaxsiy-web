@@ -1,0 +1,13 @@
+{% extends "core/base.html" %}{% load core_tags %}
+{% block content %}
+<article class="sec prose"><div class="wrap narrow">
+  <a class="back" href="/{{ lang }}/#projects">{% ui 'back' %}</a>
+  <h1>{% tr p "title" %}{% if p.is_online %} <small class="live">● {% ui 'live' %}</small>{% endif %}</h1>
+  <p class="lead">{% tr p "summary" %}</p>
+  {% if p.cover %}<img class="cover big" src="{{ p.cover|media }}" alt="">{% endif %}
+  <div class="tags">{% for t in p.tech|items %}<span class="tag">{{ t }}</span>{% endfor %}</div>
+  <div class="body">{% tr p "description" as d %}{{ d|safe }}</div>
+  <div class="cta">{% if p.url %}<a class="btn" href="{{ p.url }}" target="_blank" rel="noopener">{% ui 'visit_site' %} ↗</a>{% endif %}
+    {% if p.repo_url %}<a class="btn ghost" href="{{ p.repo_url }}" target="_blank" rel="noopener">{% ui 'source' %}</a>{% endif %}</div>
+</div></article>
+{% endblock %}

@@ -1,0 +1,10 @@
+.env
+*.sqlite3
+__pycache__/
+media/*
+backups/*
+logs/*
+staticfiles/
+!media/.gitkeep
+!backups/.gitkeep
+!logs/.gitkeep

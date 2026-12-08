@@ -1,0 +1,11 @@
+{% extends "core/base.html" %}{% load core_tags %}
+{% block content %}
+<section class="sec page-head"><div class="wrap"><h1>{% ui 'nav_blog' %}</h1><p class="sub">{% ui 'blog_sub' %}</p>
+  <div class="tags"><a class="tag {% if not cat %}on{% endif %}" href="?">{% ui 'all' %}</a>{% for c in cats %}<a class="tag {% if cat == c.slug %}on{% endif %}" href="?cat={{ c.slug }}">{% tr c "name" %}</a>{% endfor %}</div>
+  <div class="grid mt">{% for a in page %}
+    <a class="card" href="/{{ lang }}/blog/{{ a.slug }}/">{% if a.cover %}<img class="cover" src="{{ a.cover|media }}" alt="" loading="lazy">{% endif %}
+      <h3>{% tr a "title" %}</h3><p>{% tr a "excerpt" %}</p><span class="meta">{{ a.date|date:"d.m.Y" }} · {{ a.views }} {% ui 'views' %}</span></a>
+  {% empty %}<p>{% ui 'no_items' %}</p>{% endfor %}</div>
+  {% if page.has_other_pages %}<div class="pager">{% if page.has_previous %}<a class="btn ghost sm" href="?page={{ page.previous_page_number }}{% if cat %}&cat={{ cat }}{% endif %}">←</a>{% endif %}<span>{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn ghost sm" href="?page={{ page.next_page_number }}{% if cat %}&cat={{ cat }}{% endif %}">→</a>{% endif %}</div>{% endif %}
+</div></section>
+{% endblock %}

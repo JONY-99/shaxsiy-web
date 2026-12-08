@@ -1,0 +1,31 @@
+{% extends "admin/base_site.html" %}
+{% block extrastyle %}{{ block.super }}<style>
+.kb{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;align-items:flex-start}
+.col{min-width:230px;flex:0 0 230px;background:var(--darkened-bg,#f4f4f4);border-radius:10px;padding:10px}
+.col h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;display:flex;justify-content:space-between}
+.zone{min-height:60px}.k{background:var(--body-bg,#fff);border:1px solid var(--hairline-color,#ddd);border-radius:8px;padding:9px;margin-bottom:8px;cursor:grab;font-size:13px}
+.k.drag{opacity:.4}.col.over{outline:2px dashed var(--primary,#417690)}.k small{color:#888;display:block}
+</style>{% endblock %}
+{% block content %}<p>Buyurtmani ushlab boshqa ustunga tashlang.</p>
+<div class="kb" data-url="{% url 'panel_kanban_move' %}">
+{% for c in cols %}<div class="col" data-stage="{{ c.key }}"><h3>{{ c.label }} <span>{{ c.orders|length }}</span></h3><div class="zone">
+{% for o in c.orders %}<div class="k" draggable="true" data-id="{{ o.pk }}"><b><a href="{% url 'admin:core_order_change' o.pk %}">{{ o.customer|default:"—" }}</a></b>
+<small>{{ o.service|default:"—" }} · {{ o.created_at|date:"d.m H:i" }}</small>{% if o.customer.phone %}<small>{{ o.customer.phone }}</small>{% endif %}</div>{% endfor %}
+</div></div>{% endfor %}</div>
+<script>
+(function(){
+  var kb=document.querySelector(".kb"),cur=null;
+  function csrf(){var m=document.cookie.match(/csrftoken=([^;]+)/);return m?m[1]:"";}
+  kb.addEventListener("dragstart",function(e){cur=e.target.closest(".k");if(cur){cur.classList.add("drag");e.dataTransfer.setData("text","x");}});
+  kb.addEventListener("dragend",function(){if(cur)cur.classList.remove("drag");document.querySelectorAll(".col").forEach(function(c){c.classList.remove("over")});});
+  kb.addEventListener("dragover",function(e){var c=e.target.closest(".col");if(c){e.preventDefault();c.classList.add("over");}});
+  kb.addEventListener("dragleave",function(e){var c=e.target.closest(".col");if(c)c.classList.remove("over");});
+  kb.addEventListener("drop",function(e){
+    var c=e.target.closest(".col");if(!c||!cur)return;e.preventDefault();
+    var prev=cur.closest(".zone"),zone=c.querySelector(".zone");zone.appendChild(cur);
+    fetch(kb.dataset.url,{method:"POST",headers:{"Content-Type":"application/json","X-CSRFToken":csrf()},body:JSON.stringify({id:cur.dataset.id,stage:c.dataset.stage})})
+      .then(function(r){if(!r.ok)throw 0;document.querySelectorAll(".col").forEach(function(x){x.querySelector("h3 span").textContent=x.querySelectorAll(".k").length;});})
+      .catch(function(){prev.appendChild(cur);alert("Saqlab bo‘lmadi");});
+  });
+})();
+</script>{% endblock %}

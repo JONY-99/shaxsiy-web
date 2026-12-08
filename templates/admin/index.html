@@ -1,0 +1,14 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center">
+  <a class="button" href="{% url 'panel_kanban' %}">📋 Kanban</a>
+  <a class="button" href="{% url 'panel_analytics' %}">📈 Analytics</a>
+  <a class="button" href="{% url 'panel_health' %}">🩺 System Health</a>
+  <a class="button" href="{% url 'admin:core_notification_changelist' %}?is_read__exact=0">🔔 Bildirishnomalar{% if unread_notifications %} ({{ unread_notifications }}){% endif %}</a>
+  <a class="button" href="{% url 'admin:core_followup_changelist' %}?done__exact=0">⏰ Eslatmalar{% if due_followups %} ({{ due_followups }} kechikkan){% endif %}</a>
+  <form method="post" action="{% url 'panel_backup_run' %}" style="display:inline">{% csrf_token %}<button class="button">💾 Backup olish</button></form>
+  <form method="get" action="{% url 'panel_search' %}" style="display:inline"><input type="search" name="q" placeholder="Global qidiruv…" style="padding:6px"></form>
+  <a class="button" href="/uz/" target="_blank">🌐 Saytni ochish</a>
+</div>
+{{ block.super }}
+{% endblock %}
